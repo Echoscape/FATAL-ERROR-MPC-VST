@@ -1,0 +1,13 @@
+{
+  "id": "fatal-error",
+  "name": "Fatal Error",
+  "author": "ECHOSCAPE",
+  "repo": "Echoscape/FATAL-ERROR-MPC-VST",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "16 one-knob distortions from soft clip to total destruction (tube, fuzz, fold, bitcrush, 808 purr, demon vox), loudness-matched, with a Link mode to chain them.",
+  "screenshot": "https://raw.githubusercontent.com/Echoscape/FATAL-ERROR-MPC-VST/main/docs/img/fatal-error.png",
+  "style": "distortion",
+  "tags": ["saturation", "soft-clipper", "tube", "fuzz", "bitcrusher", "tape", "lo-fi"],
+  "homepage": "https://www.thumpermusic.us/"
+}

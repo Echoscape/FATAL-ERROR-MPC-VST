@@ -1,0 +1,17 @@
+{
+  "name": "Fatal Error",
+  "manufacturer": "ECHOSCAPE",
+  "version": "1.1.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "E38g",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "file32": "VST/fatal-error-arm32.so",
+  "file64": "VST/fatal-error-arm64.so",
+  "description": "16 one-knob distortions from soft clip to total destruction, loudness-matched, with a Link mode to chain them.",
+  "author": "ECHOSCAPE",
+  "url": "https://github.com/Echoscape/FATAL-ERROR-MPC-VST",
+  "license": "MIT"
+}
