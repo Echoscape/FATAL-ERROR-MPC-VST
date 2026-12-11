@@ -6,6 +6,7 @@
 // Effects: Soft Clip, Hard Clip, Tube, Tape, Fuzz, Fold, Rectify, Bitcrush, Downsample, 808 Purr,
 //          Crunch, Destroy, Demon Vox, Stutter Drive, Radio Fry, Blown Speaker.
 #include "FxGrid.h"
+#include "FatalErrorPresets.h"
 
 using namespace fx;
 
@@ -29,11 +30,14 @@ public:
     static mpc::PluginInfo info()
     {
         mpc::PluginInfo i; i.name = "Fatal Error"; i.vendor = "ECHOSCAPE";
-        i.uniqueId = MPC_FOURCC('E', '3', '8', 'g'); i.version = 1100; i.isInstrument = false;
+        i.uniqueId = MPC_FOURCC('E', '3', '8', 'g'); i.version = 1200; i.isInstrument = false;
         i.numInputs = 2; i.numOutputs = 2; i.tailSamples = (int)(kSR * 0.2f);
         return i;
     }
-    FatalError() : FxGrid(info(), kNames) {}
+    FatalError() : FxGrid(info(), kNames)
+    {
+        for (const auto& p : fe_presets::all()) addProgram(p.name, p.values);
+    }
 
 protected:
     void fxPrepare() override

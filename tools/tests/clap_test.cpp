@@ -108,7 +108,15 @@ int main(int argc, char** argv)
     std::printf("INFO  %s / %s / %s / %s; features:", d->id, d->name, d->vendor, d->version);
     for (const char* const* f = d->features; *f; ++f) std::printf(" %s", *f);
     std::printf("\n");
-    CHECK(entry->get_factory(CLAP_PRESET_DISCOVERY_FACTORY_ID) == nullptr, "no preset discovery (the plugin has no presets)");
+    auto* pdf = (const clap_preset_discovery_factory_t*)entry->get_factory(CLAP_PRESET_DISCOVERY_FACTORY_ID);
+    CHECK(pdf && pdf->count(pdf) == 1, "preset discovery factory");
+    clap_preset_discovery_indexer_t ix { CLAP_VERSION_INIT, "clap_test", "", "", "", nullptr, ix_ft, ix_loc, ix_sp, ix_ext };
+    auto* prov = pdf->create(pdf, &ix, pdf->get_descriptor(pdf, 0)->id);
+    CHECK(prov && prov->init(prov) && locations == 1, "provider declares one in-plugin location");
+    clap_preset_discovery_metadata_receiver_t rc { nullptr, r_err, r_begin, r_pid, r_str, r_flags, r_str, r_str, r_ts, r_str, r_kv };
+    prov->get_metadata(prov, CLAP_PRESET_DISCOVERY_LOCATION_PLUGIN, nullptr, &rc);
+    CHECK(presets == 32, "preset discovery lists %d presets (first '%s', last '%s')", presets, presetNames.front().c_str(), presetNames.back().c_str());
+    prov->destroy(prov);
     const char* names[16];
     for (double sr : { 44100.0, 48000.0, 96000.0 })
     {
@@ -116,10 +124,11 @@ int main(int argc, char** argv)
         CHECK(p && p->init(p), "create + init (%.0f Hz)", sr);
         auto* params = (const clap_plugin_params_t*)p->get_extension(p, CLAP_EXT_PARAMS);
         auto* state = (const clap_plugin_state_t*)p->get_extension(p, CLAP_EXT_STATE);
-        CHECK(params && state && p->get_extension(p, CLAP_EXT_PRESET_LOAD) == nullptr, "params + state, no preset-load");
+        auto* pload = (const clap_plugin_preset_load_t*)p->get_extension(p, CLAP_EXT_PRESET_LOAD);
+        CHECK(params && state && pload, "params, state, preset-load");
         if (sr == 44100.0)
         {
-            CHECK(params->count(p) == 20, "20 params, no Preset selector: %u", params->count(p));
+            CHECK(params->count(p) == 21, "21 params (20 + Preset): %u", params->count(p));
             clap_param_info_t inf; char txt[64]; double v;
             for (uint32_t i = 0; i < params->count(p); ++i)
             {
@@ -163,6 +172,22 @@ int main(int argc, char** argv)
         bool fin = true; double pk = 0;
         for (float x : run.L) { fin &= std::isfinite(x); pk = std::fmax(pk, std::fabs(x)); }
         CHECK(fin && pk > 0.001 && pk < 1.5, "Link chain (Soft Clip, Tape, Rectify, 808 Purr) renders: peak %.1f dBFS", 20 * std::log10(pk));
+        // a preset through the Preset param: the plugin reports every value back
+        InEvents ev3; ev3.list = { &ev3, in_size, in_get };
+        addParam(ev3, 100000, 25);   // "Chiptune Crush"
+        OutEvents out; out.list = { &out, out_push };
+        run.render(sig, &ev3, &out);
+        double mode = -1, crush = -1;
+        for (auto& kv : out.values) { if (kv.first == 2) mode = kv.second; if (kv.first == 11) crush = kv.second; }
+        fin = true; pk = 0;
+        for (float x : run.L) { fin &= std::isfinite(x); pk = std::fmax(pk, std::fabs(x)); }
+        CHECK(out.count == 21 && mode == 1 && std::fabs(crush - 70) < 0.01 && fin && pk > 0.001 && pk < 1.0,
+              "Preset param loads 'Chiptune Crush' (Link, Bitcrush %.0f%%), reports 21 values, renders (peak %.1f dBFS)", crush, 20 * std::log10(pk));
+        int before = rescans;
+        CHECK(pload->from_location(p, CLAP_PRESET_DISCOVERY_LOCATION_PLUGIN, nullptr, "21") && rescans == before + 1,
+              "preset-load from_location('21' = PlugnB Warm Keys) + host rescan");
+        double tape; params->get_value(p, 7, &tape);
+        CHECK(std::fabs(tape - 40) < 0.01, "PlugnB Warm Keys: Tape %.0f%%", tape);
         // state
         Buf b; clap_ostream_t os { &b, os_write };
         CHECK(state->save(p, &os), "state save (%zu bytes)", b.d.size());
@@ -173,7 +198,8 @@ int main(int argc, char** argv)
         clap_istream_t is { &b, is_read };
         bool same = qstate->load(q, &is);
         for (uint32_t i = 0; i < 20; ++i) { double a, c; params->get_value(p, i, &a); qparams->get_value(q, i, &c); same &= std::fabs(a - c) < 1e-4; }
-        CHECK(same, "state loads into a new instance with all values");
+        double pa, pq; params->get_value(p, 100000, &pa); qparams->get_value(q, 100000, &pq);
+        CHECK(same && pa == pq, "state loads into a new instance: all values and the preset match");
         q->destroy(q);
         p->stop_processing(p); p->deactivate(p); p->destroy(p);
     }

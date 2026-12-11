@@ -4,13 +4,13 @@
 
 **16 one-knob distortions, from soft clip to total destruction, for MPC standalone, Windows and Linux.** Tap an
 effect, turn up Mix, done. Or switch to **Link** and chain any of the 16. Every distortion is loudness-matched, so
-turning it up adds dirt, not just volume.
+turning it up adds dirt, not just volume. 32 factory presets.
 
 Built with the Akai MPC Plugin SDK: original DSP and an original glitchy, vaporwave-style touchscreen.
 
 ## Download
 
-**[Fatal Error 1.1.0 (zip)](releases/Fatal_Error_1.1.0.zip)**: all three formats and the artwork.
+**[Fatal Error 1.2.0 (zip)](releases/Fatal_Error_1.2.0.zip)**: all three formats, the artwork and the preset list.
 
 | Format | File | For |
 |---|---|---|
@@ -18,7 +18,7 @@ Built with the Akai MPC Plugin SDK: original DSP and an original glitchy, vaporw
 | Windows VST2 | `Windows VST2/Fatal Error.dll` | 64-bit Windows 10/11 hosts (Ableton Live, FL Studio, Reaper, MPC software…) |
 | Linux CLAP | `Linux CLAP/Fatal Error.clap` | 64-bit Linux CLAP hosts (Bitwig, Reaper…) |
 
-The MPC version has the touchscreen shown below. The Windows and Linux versions run the same sound engine but have
+The MPC version has the touchscreen shown below. The Windows and Linux versions run the same sound engine and presets, but have
 **no custom window**: your host shows its own controls for the parameters.
 
 ![The PICK page: 16 distortion tiles and the Mix dial](docs/img/fatal-error.png)
@@ -56,6 +56,17 @@ The MPC version has the touchscreen shown below. The Windows and Linux versions 
 | 14 | Stutter Drive | heavy drive with a 1/32 chop that opens at the end of the bar |
 | 15 | Radio Fry | narrow band, clipped hard, with noise |
 | 16 | Blown Speaker | asymmetric clipping, cone resonance and rattle |
+## Presets
+
+32 built-in presets, the same in every format: 19 single-effect starting points and 13 Link chains (Hyperpop Vocal Fry,
+Digicore Blown 808, PlugnB Warm Keys, Future R&B Velvet, K-pop Punch Drums, Slushwave Tape Rot, Chiptune Crush,
+Game Boy Lead, Rage Synth Fuzz, Lo-fi Phone Vocal, Demon Hook, Glitch Riot, Speaker Blowout Bass). Full list:
+[PRESETS.md](PRESETS.md).
+
+- **MPC:** the plugin's preset selector.
+- **Windows VST2:** the host's program / preset list.
+- **Linux CLAP:** the **Preset** parameter, and the host's preset browser where it supports CLAP preset discovery (e.g. Bitwig).
+
 ## Install
 
 **MPC standalone**
@@ -87,7 +98,7 @@ The 270 × 110 tile for the MPC's browser is `skins/browser_images/soundsmode.pn
 
 ## Files
 
-- `src/` – plugin code (`FatalError.cpp`; `FxGrid.h` is the shared one-knob engine, `FxKit.h` the shared DSP blocks).
+- `src/` – plugin code (`FatalError.cpp`; `FatalErrorPresets.h` the factory presets; `FxGrid.h` is the shared one-knob engine, `FxKit.h` the shared DSP blocks).
 - `skins/` – the touchscreen (TUI.json, Q-Links.json, PNGs), copied as-is by build.py.
 - `ports/` – the Windows / Linux build script and the CLAP wrapper.
 - `docs/img/` – screenshots (`fatal-error.png` is the 1280 × 628 catalog screenshot), the banner and the GitHub
@@ -99,6 +110,12 @@ The 270 × 110 tile for the MPC's browser is `skins/browser_images/soundsmode.pn
 - `releases/` – the release zips.
 
 ## Changes
+
+**1.2.0**
+- 32 factory presets.
+- Fix: **Fold** and **Destroy** got about 12 dB quieter between 0 and 50 % Mix, because the wavefolder flipped the
+  signal's polarity and the wet half cancelled the dry half. They now blend smoothly and stay loudness-matched at every
+  setting (above 50 % Mix nothing changes).
 
 **1.1.0**
 - Windows VST2 and Linux CLAP versions.
