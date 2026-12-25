@@ -10,22 +10,17 @@ Built with the Akai MPC Plugin SDK: original DSP and an original glitchy, vaporw
 
 ## Download
 
-**[Fatal Error 1.2.0 (zip)](releases/Fatal_Error_1.2.0.zip)**: all three formats, the artwork and the preset list.
+### Fatal Error 1.2.0: one zip per platform
 
-| Format | File | For |
-|---|---|---|
-| MPC standalone | `MPC/ECHOSCAPE - VST - Fatal Error/` | MPC Live III, Live II, One, X, Key 37/61, Force… (arm32 + arm64) |
-| Windows VST2 | `Windows VST2/Fatal Error.dll` | 64-bit Windows 10/11 hosts (Ableton Live, FL Studio, Reaper, MPC software…) |
-| Linux CLAP | `Linux CLAP/Fatal Error.clap` | 64-bit Linux CLAP hosts (Bitwig, Reaper…) |
+| File | For |
+|---|---|
+| [Fatal-Error-1.2.0-MPC-Gen1.zip](releases/Fatal-Error-1.2.0-MPC-Gen1.zip) | MPC standalone, 32-bit models (Live, Live II, One, X, Key 61, Force) |
+| [Fatal-Error-1.2.0-MPC-Gen2.zip](releases/Fatal-Error-1.2.0-MPC-Gen2.zip) | MPC standalone, 64-bit models (Live 3, One gen2 and newer) |
+| [Fatal-Error-1.2.0-Windows-VST3.zip](releases/Fatal-Error-1.2.0-Windows-VST3.zip) | Windows 64-bit DAWs, VST3 |
+| [Fatal-Error-1.2.0-Windows-CLAP.zip](releases/Fatal-Error-1.2.0-Windows-CLAP.zip) | Windows 64-bit DAWs, CLAP |
 
-The MPC version has the touchscreen shown below. The Windows and Linux versions run the same sound engine and presets, but have
-**no custom window**: your host shows its own controls for the parameters.
-
-![The PICK page: 16 distortion tiles and the Mix dial](docs/img/fatal-error.png)
-
-![The CHAIN page: all 16 amounts at once, laid out like the Q-Links](docs/img/fatal-error-chain.png)
-
-🔊 **Listen:** [demo (MP3)](docs/audio/fatal-error-demo.mp3)
+Each zip has an INSTALL.txt. Not sure which MPC zip you need? Install from the ECHOSCAPE Plugin Store, which works on every model.
+The Windows versions use your DAW's standard parameter controls (no custom screen).
 
 ## How it works
 
